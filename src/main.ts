@@ -1,8 +1,8 @@
 import "./style.css";
 import { catalogue } from "./catalogue.ts";
-import { formatPrix } from "./outils.ts";
+import { estTri, formatPrix, trierProduits } from "./outils.ts";
 import { ajouterAuPanier, changerQuantite, nombreArticles, quantiteDans, retirerDuPanier, totalPanier } from "./panier.ts";
-import type { LignePanier, Produit } from "./types.ts";
+import type { LignePanier, Produit, Tri } from "./types.ts";
 
 // 1. Récupérer les éléments de la page. querySelector peut renvoyer null : on vérifie une fois pour toutes.
 function trouver<T extends HTMLElement>(selecteur: string): T {
@@ -21,10 +21,11 @@ const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 const messageVide = trouver<HTMLParagraphElement>("#panier-vide");
 const boutonVider = trouver<HTMLButtonElement>("#vider");
-
+const choixTri = trouver<HTMLSelectElement>("#tri");
 
 // 2. L'état de l'application : le contenu du panier
 let panier: LignePanier[] = [];
+let tri: Tri = "aucun";
 
 // 3. Le catalogue
 function creerCarte(produit: Produit): HTMLElement {
@@ -77,8 +78,15 @@ function produitsAffiches(): Produit[] {
   });
 }
 
+choixTri.addEventListener("change", () => {
+  if (estTri(choixTri.value)) {
+    tri = choixTri.value;
+    afficherCatalogue();
+  }
+});
+
 function afficherCatalogue(): void {
-  const produits = produitsAffiches();
+  const produits = trierProduits(produitsAffiches(), tri);
   if (produits.length === 0) {
     zoneCatalogue.textContent = "Aucun produit ne correspond à votre recherche.";
     return;
