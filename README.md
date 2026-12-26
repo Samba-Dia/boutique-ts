@@ -9,3 +9,13 @@ Mini-boutique en HTML et TypeScript : catalogue, recherche, filtre par catégori
 ## Lancement
 
     npm run dev
+## Partie 2
+
+- Message de panier vide et bouton « Vider le panier »
+- Respect du stock
+- Boutons + et - dans le panier
+- Tri par prix ou par nom
+- Livraison (offerte dès 30 000 F) et code promo
+- Panier gardé après rechargement
+
+Code promo pour tester : TERANGA10
